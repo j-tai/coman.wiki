@@ -23,7 +23,7 @@ For each language, you may have the following fields:
 When a program is run or tested (any command apart from `coman -D`), then *coman* performs the following steps:
 
 1. Run the `compile` command. If it is empty, then the source file is simply copied to the binary location.
-2. Run the `run` command. If it is empty, then the compiled binary is executed. If no compiled binary exists because no compilation was performed in step 1, then *coman* aborts.
+2. Run the `run` command. If it is empty, then the compiled binary is executed directly.
 
 If a program is debugged (`coman -D`), then *coman* performs the following steps:
 
