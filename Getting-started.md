@@ -114,7 +114,7 @@ Reading symbols from /home/jtai/contests/build/debug/add.cpp...
 (gdb)
 ```
 
-Success! You can now debug your program using `coman -D`.
+Success! You can now debug your program using `coman d`.
 
 ## Adding test cases
 
