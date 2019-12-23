@@ -68,10 +68,10 @@ It works! The program asks the user to type in two numbers (I typed in 5 and 3),
 
 ## Debugging the program
 
-To debug your solution, simply run `coman -D`:
+To debug your solution, simply run `coman debug` or `coman d`:
 
 ```console
-$ coman -D
+$ coman d
  COMPILE add.cpp
    DEBUG add.cpp
 coman: debugging program failed: no debugger specified for file extension 'cpp'
@@ -86,7 +86,7 @@ debug = ["gdb", "{build}"]
 This tells *coman* that it should run `gdb` with the path to the compiled binary. Indeed, when we run the debugger, GDB opens:
 
 ```console
-$ coman -D
+$ coman d
  COMPILE add.cpp
    DEBUG add.cpp
 GNU gdb (GDB) 8.3.1
@@ -105,7 +105,7 @@ compile_debug = ["g++", "-g", "-o", "{build}", "{source}"]
 Now, let's try debugging it again.
 
 ```console
-$ coman -D
+$ coman d
  COMPILE add.cpp
    DEBUG add.cpp
 GNU gdb (GDB) 8.3.1
@@ -143,10 +143,10 @@ $ echo '-2' > negative.out
 
 In this case, the `positive` test case tests that the input `5 8` results in the program printing `13`. Likewise, the `negative` test case makes sure that the input `3 -5` outputs `-2`.
 
-Let's try testing the program:
+Let's try testing the program with `coman test` or `coman t`:
 
 ```console
-$ coman -T
+$ coman t
  COMPILE add.cpp
     TEST negative: pass 2.98 ms
     TEST positive: pass 2.76 ms
