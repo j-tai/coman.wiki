@@ -11,5 +11,6 @@ This uses GCC to compile C++ solutions and GDB to debug them.
 
 Here are some interesting options you may choose to add to the `compile` and `compile_debug` fields:
 
-* `"-Wall", "-Wextra"` --- enable more compiler warnings
-* `"-fsanitize=undefined"` --- detect certain kinds of undefined behaviour
+* `"-Wall", "-Wextra"` — enable more compiler warnings
+* `"-fsanitize=undefined"` — detect certain kinds of undefined behaviour
+* `"-DCOMAN"` — create a `COMAN` macro, so you can detect whether your code is being run in *coman* with `#ifdef COMAN`
