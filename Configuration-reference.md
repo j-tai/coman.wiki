@@ -1,6 +1,6 @@
 The configuration is in [TOML](https://github.com/toml-lang/toml) and should be located in `Coman.toml` at the root of the project folder.
 
-Here is the list of fields at the root of the configuration. These fields should not have any 
+Here is the list of fields at the root of the configuration. These fields should not have any section (like `[languages.cpp]`) before them.
 
 | Field | Type | Default | Description |
 |----|----|----|----|
