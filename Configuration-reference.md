@@ -20,12 +20,12 @@ For each language, you may have the following fields:
 | `run` | [string] | [] | command to run the program |
 | `debug` | [string] | [] | command to run the debugger |
 
-When a program is run or tested (any command apart from `coman -D`), then *coman* performs the following steps:
+When a program is run or tested (any command apart from `coman debug`), then *coman* performs the following steps:
 
 1. Run the `compile` command. If it is empty, then the source file is simply copied to the binary location.
 2. Run the `run` command. If it is empty, then the compiled binary is executed directly.
 
-If a program is debugged (`coman -D`), then *coman* performs the following steps:
+If a program is debugged (`coman debug`), then *coman* performs the following steps:
 
 1. Run the `compile_debug` command. If it is empty, then the `compile` command is run instead. If that is also empty, then the source file is copied to the binary location.
 2. Run the `debug` command. If it is empty, then *coman* aborts.
