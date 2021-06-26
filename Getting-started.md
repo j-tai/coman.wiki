@@ -63,16 +63,10 @@ You can now debug your program interactively with `gdb`.
 
 ## Adding test cases
 
-We can add test cases inside the `test` folder. In the root of your project, create a folder named `test` (adjacent to `src`):
+We can add test cases inside the `test` folder. Inside `test`, create a folder with the same name as your source file, without the file extension. In this case, the folder should be named `add`:
 
 ```console
-$ mkdir test
 $ cd test
-```
-
-Now, inside `test`, create a folder with the same name as your source file, without the file extension. In this case, the folder should be named `add`:
-
-```console
 $ mkdir add
 $ cd add
 ```
@@ -102,8 +96,6 @@ All of our tests passed!
 ## Troubleshooting
 
 Make sure that you are running `coman` inside your project folder (or in any subfolder), similar to how *git* requires you to run it inside a git repository.
-
-Make sure that the configuration file is named exactly `Coman.toml`, with an uppercase C.
 
 Here's what your directory tree should look like:
 
