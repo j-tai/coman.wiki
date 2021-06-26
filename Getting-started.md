@@ -7,20 +7,16 @@ $ mkdir contests
 $ cd contests
 ```
 
-This will be the root directory for your contests. Now, we need to create a `Coman.toml` configuration file to indicate that this is the root of the project directory. For now, an empty one will do:
+This will be the root directory for your contests. Now, we'll initialize the project:
 
 ```console
-$ > Coman.toml
+$ coman init
+    INIT coman repository
+$ ls
+Coman.toml  src  test
 ```
 
-Okay, now let's create a `src` directory; this is where your code will go.
-
-```console
-$ mkdir src
-$ cd src
-```
-
-That's it—you're done setting up your workspace.
+That's it—you're done setting up your workspace. The `src` directory is where your code will go, and `test` is for your tests.
 
 ## Compiling and running a program
 
@@ -37,24 +33,7 @@ int main() {
 }
 ```
 
-Now let's run it! *coman* can determine which file you've most recently edited, and it will run that one automatically. So let's run it!
-
-```console
-$ coman
- COMPILE add.cpp
-coman: compilation failed: unknown file extension 'cpp'
-```
-
-Oops! The reason we got this error message is that we haven't told *coman* how to compile `*.cpp` files. To do so, let's add the following to our `Coman.toml` file we created earlier:
-
-```toml
-[languages.cpp]
-compile = ["g++", "-O3", "-o", "{build}", "{source}"]
-```
-
-Here, we're telling *coman* that the `cpp` file extension should be compiled with the command `g++ -O3 -o {build} {source}`. *coman* will replace `{source}` with the path to the source code and `{build}` with the location that it has designated for the solution's compiled binary.
-
-Let's try running our solution one more time:
+Now let's run it! *coman* can determine which file you've most recently edited, and it will run that one automagically:
 
 ```console
 $ coman
@@ -74,47 +53,13 @@ To debug your solution, simply run `coman debug` or `coman d`:
 $ coman d
  COMPILE add.cpp
    DEBUG add.cpp
-coman: debugging program failed: no debugger specified for file extension 'cpp'
-```
-
-We get a similar error message as before; we haven't told *coman* how to debug a `*.cpp` program. We can tell it to use GDB by adding the following line to our `Coman.toml`, underneath the stuff we added before:
-
-```toml
-debug = ["gdb", "{build}"]
-```
-
-This tells *coman* that it should run `gdb` with the path to the compiled binary. Indeed, when we run the debugger, GDB opens:
-
-```console
-$ coman d
- COMPILE add.cpp
-   DEBUG add.cpp
-GNU gdb (GDB) 8.3.1
-... snip ...
-Reading symbols from /home/jtai/contests/build/debug/add.cpp...
-(No debugging symbols found in /home/jtai/contests/build/debug/add.cpp)
-(gdb)
-```
-
-For better performance, we've been compiling with optimizations and without debugging symbols. However, this may make the program more difficult to debug. So, we have to tell *coman* to compile the program differently when debugging. Add the following line to the end of our `Coman.toml`:
-
-```toml
-compile_debug = ["g++", "-g", "-o", "{build}", "{source}"]
-```
-
-Now, let's try debugging it again.
-
-```console
-$ coman d
- COMPILE add.cpp
-   DEBUG add.cpp
 GNU gdb (GDB) 8.3.1
 ... snip ...
 Reading symbols from /home/jtai/contests/build/debug/add.cpp...
 (gdb)
 ```
 
-Success! You can now debug your program using `coman d`.
+You can now debug your program interactively with `gdb`.
 
 ## Adding test cases
 
@@ -177,11 +122,4 @@ contests/
         └── positive.out
 ```
 
-Here's what your `Coman.toml` should contain (the order of the last three lines doesn't matter):
-
-```toml
-[languages.cpp]
-compile = ["g++", "-O3", "-o", "{build}", "{source}"]
-compile_debug = ["g++", "-g", "-o", "{build}", "{source}"]
-debug = ["gdb", "{build}"]
-```
+If you are getting compilation failures (e.g., if it can't find `g++`), you may need to tweak the `Coman.toml` configuration file. See [Configuration reference](https://github.com/j-tai/coman/wiki/Configuration-reference).
