@@ -106,8 +106,6 @@ You can create solutions in any subfolder of `src`. Test cases should be in the 
 
 ## Troubleshooting
 
-Make sure that you are running `coman` inside your project folder (or in any subfolder), similar to how *git* requires you to run it inside a git repository.
-
 Here's what your directory tree should look like:
 
 ```
@@ -125,4 +123,4 @@ contests/
         └── positive.out
 ```
 
-If you are getting compilation failures (e.g., if it can't find `g++`), you may need to tweak the `Coman.toml` configuration file. See [Configuration reference](https://github.com/j-tai/coman/wiki/Configuration-reference).
+For troubleshooting tips, see [Troubleshooting](https://github.com/j-tai/coman/wiki/Troubleshooting).
