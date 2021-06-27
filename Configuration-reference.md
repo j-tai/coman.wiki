@@ -1,6 +1,8 @@
 The configuration is in [TOML](https://github.com/toml-lang/toml) and should be located in `Coman.toml` at the root of the project folder.
 
-Here is the list of fields at the root of the configuration. These fields should not have any section (like `[languages.cpp]`) before them.
+You can find the default configuration in [`src/run/default_coman.toml`](https://github.com/j-tai/coman/blob/master/src/run/default_coman.toml).
+
+Here is the list of fields at the root of the configuration. These fields should not be in any table (like `[languages.cpp]`).
 
 | Field | Type | Default | Description |
 |----|----|----|----|
@@ -29,3 +31,5 @@ If a program is debugged (`coman debug`), then *coman* performs the following st
 
 1. Run the `compile_debug` command. If it is empty, then the `compile` command is run instead. If that is also empty, then the source file is copied to the binary location.
 2. Run the `debug` command. If it is empty, then *coman* aborts.
+
+See the default configuration (above) for examples.
