@@ -71,7 +71,9 @@ $ mkdir add
 $ cd add
 ```
 
-Inside here, you can create your test cases. For each test case, create an input file named `xxx.in` and a corresponding expected output file named `xxx.out` (where `xxx` can be any name you choose). You can create as many test cases as you like. For example:
+Inside here, you can create your test cases. For each test case, create an input file named `xxx.in` and a corresponding expected output file named `xxx.out` (where `xxx` can be any name you choose). The input file is sent to the program's stdin, and the output file is expected to match (byte-for-byte) the program's stdout.
+
+You can create as many test cases as you like. For example:
 
 ```console
 $ echo '5 8' > positive.in
