@@ -93,6 +93,10 @@ $ coman t
 
 All of our tests passed!
 
+## Using subfolders
+
+You can create solutions in any subfolder of `src`. Test cases should be in the corresponding subfolder in `test`. For example, if you have a solution `src/foo/bar/baz.cpp`, then test cases should go in `test/foo/bar/baz/`.
+
 ## Troubleshooting
 
 Make sure that you are running `coman` inside your project folder (or in any subfolder), similar to how *git* requires you to run it inside a git repository.
