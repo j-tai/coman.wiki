@@ -1,3 +1,11 @@
+## coman init
+
+```
+coman init
+```
+
+Initialize the coman project. This creates a [default `Coman.toml`](https://github.com/j-tai/coman/blob/master/src/run/default_coman.toml) if it doesn't yet exist, and creates the `src` and `test` directories if they don't yet exist.
+
 ## coman run
 
 ```
@@ -29,11 +37,15 @@ Build the solution in debug mode and launch the configured debugger. `SOLUTION` 
 ## coman build
 
 ```
-coman b [SOLUTION]
-coman build [SOLUTION ...]
+coman b [-d] [-o OUTPUT] [SOLUTION ...]
+coman build [-d] [-o OUTPUT] [SOLUTION ...]
 ```
 
 Build the solution(s). `SOLUTION` is a path to a source file. If no solutions are given, then build the most recently modified one.
+
+If `-d` is given, then build in debug mode.
+
+If `-o OUTPUT` is given, then copy the compiled binary to the specified output location, creating its parent directories if necessary.
 
 ## coman clean
 
