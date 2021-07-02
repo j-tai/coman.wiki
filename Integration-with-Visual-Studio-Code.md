@@ -69,6 +69,7 @@ Add the following to `.vscode/launch.json`:
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/build/vscode/debug/${relativeFile}",
+            "cwd": "${workspaceFolder}",
             "preLaunchTask": "Build current file (debug)"
         }
     ]
